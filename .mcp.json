@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "netwrix-design-system": {
+      "type": "http",
+      "url": "https://web-designbook.nwxcorp.com/mcp-design-system/mcp"
+    }
+  }
+}
