@@ -25,18 +25,16 @@
         --gray-50:  #F9FAFB;
         --gray-100: #F3F4F6;
         --gray-200: #E5E7EB;
+        --gray-300: #D1D5DB;
         --gray-400: #9CA3AF;
         --gray-500: #6B7280;
         --gray-600: #4B5563;
-        --gray-700: #374151;
-        --gray-900: #111827;
         --shadow-card: 0 4px 16px rgba(26, 21, 54, 0.06);
         --radius: 4px;
         --radius-btn: 6px;
       }
 
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
       html { scroll-behavior: smooth; }
 
       body {
@@ -45,110 +43,44 @@
         color: var(--nightwatch);
         line-height: 1.5;
         min-height: 100vh;
+        padding: 2.5rem 0 4rem;
       }
-
-      /* ── Typography helpers ─────────────────────────────────── */
-      .font-hubot  { font-family: 'Hubot Sans', sans-serif; }
-      .font-syne   { font-family: 'Syne', sans-serif; }
 
       /* ── Layout ─────────────────────────────────────────────── */
       .container {
-        max-width: 1200px;
+        max-width: 760px;
         margin: 0 auto;
         padding: 0 1.5rem;
       }
 
-      /* ── Header ─────────────────────────────────────────────── */
-      .site-header {
-        background: var(--nightwatch);
-        padding: 1rem 0;
-        border-bottom: 1px solid rgba(252, 250, 245, 0.08);
+      /* ── Page intro ─────────────────────────────────────────── */
+      .page-intro {
+        margin-bottom: 2rem;
       }
-      .site-header .container {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-      .site-header__logo {
-        display: flex;
-        align-items: center;
-        gap: 0.625rem;
-        text-decoration: none;
-      }
-      .site-header__logo-svg { width: 32px; height: auto; }
-      .site-header__brand {
-        font-family: 'Hubot Sans', sans-serif;
-        font-weight: 700;
-        font-size: 1rem;
-        color: var(--access-white);
-        letter-spacing: -0.01em;
-      }
-      .site-header__divider {
-        width: 1px;
-        height: 1.25rem;
-        background: rgba(252, 250, 245, 0.2);
-        margin-left: auto;
-      }
-      .site-header__badge {
-        font-size: 0.7rem;
+      .page-intro__eyebrow {
+        font-size: 0.72rem;
         font-weight: 600;
         font-family: 'Syne', sans-serif;
-        color: var(--beacon-green);
-        background: rgba(65, 242, 124, 0.1);
-        border: 1px solid rgba(65, 242, 124, 0.2);
-        border-radius: 999px;
-        padding: 0.2rem 0.6rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      /* ── Hero ───────────────────────────────────────────────── */
-      .hero {
-        background: var(--nightwatch);
-        padding: 3rem 0 3.5rem;
-      }
-      .hero__eyebrow {
-        font-size: 0.75rem;
-        font-weight: 600;
-        font-family: 'Syne', sans-serif;
-        color: var(--beacon-green);
+        color: var(--vigilant-blue);
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
       }
-      .hero__title {
+      .page-intro__title {
         font-family: 'Hubot Sans', sans-serif;
-        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        font-size: clamp(1.5rem, 3.5vw, 2.25rem);
         font-weight: 700;
-        color: var(--access-white);
+        color: var(--nightwatch);
         line-height: 1.15;
         letter-spacing: -0.02em;
-        margin-bottom: 1rem;
+        margin-bottom: 0.625rem;
       }
-      .hero__title span { color: var(--beacon-green); }
-      .hero__subtitle {
+      .page-intro__subtitle {
         font-family: 'Syne', sans-serif;
-        font-size: 1rem;
-        color: rgba(252, 250, 245, 0.65);
-        max-width: 560px;
+        font-size: 0.9rem;
+        color: var(--gray-500);
         line-height: 1.6;
-      }
-
-      /* ── Main grid ──────────────────────────────────────────── */
-      .calc-layout {
-        padding: 2.5rem 0 4rem;
-      }
-      .calc-grid {
-        display: grid;
-        grid-template-columns: 1fr 380px;
-        gap: 1.5rem;
-        align-items: start;
-      }
-      @media (max-width: 900px) {
-        .calc-grid {
-          grid-template-columns: 1fr;
-        }
-        .results-panel { order: -1; }
+        max-width: 560px;
       }
 
       /* ── Input card ─────────────────────────────────────────── */
@@ -160,10 +92,9 @@
         margin-bottom: 1rem;
         overflow: hidden;
       }
-      .input-card:last-child { margin-bottom: 0; }
 
       .input-card__header {
-        padding: 1.25rem 1.5rem 1rem;
+        padding: 1.125rem 1.5rem 0.875rem;
         border-bottom: 1px solid var(--gray-100);
         display: flex;
         align-items: center;
@@ -177,7 +108,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         font-weight: 700;
         font-family: 'Syne', sans-serif;
         color: var(--access-white);
@@ -185,13 +116,13 @@
       }
       .input-card__title {
         font-family: 'Hubot Sans', sans-serif;
-        font-size: 0.9rem;
+        font-size: 0.875rem;
         font-weight: 600;
         color: var(--nightwatch);
       }
       .input-card__subtitle {
-        font-size: 0.75rem;
-        color: var(--gray-500);
+        font-size: 0.72rem;
+        color: var(--gray-400);
         font-family: 'Syne', sans-serif;
         margin-top: 0.1rem;
       }
@@ -204,14 +135,12 @@
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
-      .field-grid--3 {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-      @media (max-width: 600px) {
+      .field-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+      @media (max-width: 560px) {
         .field-grid, .field-grid--3 { grid-template-columns: 1fr; }
       }
 
-      .field { display: flex; flex-direction: column; gap: 0.375rem; }
+      .field { display: flex; flex-direction: column; gap: 0.35rem; }
       .field--full { grid-column: 1 / -1; }
 
       .field__label {
@@ -230,7 +159,7 @@
         width: 1rem;
         height: 1rem;
         border-radius: 50%;
-        border: 1px solid var(--gray-300, #D1D5DB);
+        border: 1px solid var(--gray-300);
         font-size: 0.6rem;
         color: var(--gray-400);
         cursor: help;
@@ -276,9 +205,9 @@
         transform: translateY(-50%);
         font-size: 0.875rem;
         color: var(--gray-400);
-        font-family: 'Syne', sans-serif;
         pointer-events: none;
       }
+
       input[type="number"] {
         width: 100%;
         background: white;
@@ -309,21 +238,20 @@
         background: white;
       }
       .field__help {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         color: var(--gray-400);
         font-family: 'Syne', sans-serif;
         line-height: 1.4;
-        margin-top: 0.125rem;
       }
 
-      /* ── Risk scenario toggles ──────────────────────────────── */
+      /* ── Risk toggles ───────────────────────────────────────── */
       .risk-toggles {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 0.75rem;
         margin-bottom: 1rem;
       }
-      @media (max-width: 500px) { .risk-toggles { grid-template-columns: 1fr; } }
+      @media (max-width: 480px) { .risk-toggles { grid-template-columns: 1fr; } }
 
       .risk-toggle {
         border: 1px solid var(--gray-200);
@@ -349,7 +277,7 @@
       }
       .risk-toggle.active .risk-toggle__name { color: var(--vigilant-blue); }
       .risk-toggle__stat {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         color: var(--gray-500);
         font-family: 'Syne', sans-serif;
         line-height: 1.35;
@@ -358,13 +286,13 @@
         position: absolute;
         top: 0.5rem;
         right: 0.5rem;
-        font-size: 0.6rem;
+        font-size: 0.58rem;
         font-weight: 600;
         font-family: 'Syne', sans-serif;
         background: var(--vigilant-blue);
         color: white;
         border-radius: 999px;
-        padding: 0.125rem 0.4rem;
+        padding: 0.1rem 0.4rem;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         display: none;
@@ -376,7 +304,7 @@
         border: 1px solid var(--gray-200);
         border-radius: var(--radius);
         padding: 0.75rem 1rem;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--gray-600);
         font-family: 'Syne', sans-serif;
         line-height: 1.5;
@@ -384,22 +312,60 @@
         gap: 0.5rem;
         align-items: flex-start;
       }
-      .risk-note__icon { color: var(--gray-400); flex-shrink: 0; margin-top: 0.1rem; }
+      .risk-note__icon { color: var(--gray-400); flex-shrink: 0; margin-top: 0.05rem; }
 
-      /* ── Results panel ──────────────────────────────────────── */
-      .results-panel {
-        position: sticky;
-        top: 1.5rem;
+      /* ── Submit button ──────────────────────────────────────── */
+      .submit-row {
+        margin-top: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
       }
+      .btn-submit {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--vigilant-blue);
+        color: var(--access-white);
+        font-family: 'Syne', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 0.875rem 2.25rem;
+        border-radius: var(--radius-btn);
+        border: none;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-submit:hover { background: rgba(88, 81, 219, 0.85); }
+      .btn-submit:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(88, 81, 219, 0.3);
+      }
+
+      /* ── Results section ────────────────────────────────────── */
+      #results-section {
+        display: none;
+        margin-top: 2rem;
+        scroll-margin-top: 1.5rem;
+      }
+      #results-section.visible { display: block; }
+
       .results-card {
         background: var(--nightwatch);
         border-radius: var(--radius);
         overflow: hidden;
       }
+
       .results-header {
-        padding: 1.25rem 1.5rem 1rem;
+        padding: 1.5rem 1.75rem 1.25rem;
         border-bottom: 1px solid rgba(252, 250, 245, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
       }
+      .results-header__left {}
       .results-header__eyebrow {
         font-size: 0.65rem;
         font-weight: 600;
@@ -407,79 +373,108 @@
         color: rgba(252, 250, 245, 0.4);
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        margin-bottom: 0.375rem;
+        margin-bottom: 0.3rem;
       }
       .results-header__title {
         font-family: 'Hubot Sans', sans-serif;
-        font-size: 0.9rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--access-white);
+        letter-spacing: -0.01em;
+      }
+      .btn-pdf {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: transparent;
+        border: 1px solid rgba(252, 250, 245, 0.2);
+        border-radius: var(--radius-btn);
+        color: rgba(252, 250, 245, 0.65);
+        font-size: 0.775rem;
         font-weight: 600;
+        font-family: 'Syne', sans-serif;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: border-color 0.15s, color 0.15s;
+        flex-shrink: 0;
+      }
+      .btn-pdf:hover {
+        border-color: rgba(252, 250, 245, 0.45);
         color: var(--access-white);
       }
 
-      .results-body { padding: 1.25rem 1.5rem 1.5rem; }
+      .results-body { padding: 1.5rem 1.75rem 1.75rem; }
 
-      .primary-metric {
-        margin-bottom: 1.25rem;
-      }
+      /* Primary metric */
+      .primary-metric { margin-bottom: 1.5rem; }
       .primary-metric__label {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         font-weight: 600;
         font-family: 'Syne', sans-serif;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: rgba(252, 250, 245, 0.45);
+        color: rgba(252, 250, 245, 0.4);
         margin-bottom: 0.3rem;
       }
       .primary-metric__value {
         font-family: 'Hubot Sans', sans-serif;
-        font-size: 2.25rem;
+        font-size: 3rem;
         font-weight: 700;
         color: var(--beacon-green);
         line-height: 1;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.2rem;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.25rem;
       }
       .primary-metric__sub {
-        font-size: 0.75rem;
-        color: rgba(252, 250, 245, 0.5);
+        font-size: 0.775rem;
+        color: rgba(252, 250, 245, 0.45);
         font-family: 'Syne', sans-serif;
       }
 
+      /* Secondary metrics grid */
       .metric-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.625rem;
-        margin-bottom: 1.25rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
       }
+      @media (max-width: 480px) { .metric-grid { grid-template-columns: 1fr 1fr; } }
+
       .metric-tile {
         background: rgba(252, 250, 245, 0.05);
         border: 1px solid rgba(252, 250, 245, 0.08);
         border-radius: var(--radius);
-        padding: 0.875rem;
+        padding: 1rem;
       }
       .metric-tile__value {
         font-family: 'Hubot Sans', sans-serif;
-        font-size: 1.25rem;
+        font-size: 1.375rem;
         font-weight: 700;
         color: var(--access-white);
         letter-spacing: -0.02em;
         line-height: 1.1;
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.3rem;
+        font-variant-numeric: tabular-nums;
       }
-      .metric-tile__value.green { color: var(--beacon-green); }
       .metric-tile__label {
         font-size: 0.7rem;
         font-family: 'Syne', sans-serif;
-        color: rgba(252, 250, 245, 0.5);
+        color: rgba(252, 250, 245, 0.45);
         line-height: 1.3;
       }
 
+      /* Payback tile — only shown when solution cost entered */
+      .metric-tile--payback { display: none; }
+      .metric-tile--payback.visible { display: block; }
+
+      /* Divider */
       .results-divider {
         border: none;
         border-top: 1px solid rgba(252, 250, 245, 0.08);
-        margin: 1.125rem 0;
+        margin: 1.25rem 0;
       }
 
+      /* Breakdown table */
       .breakdown-title {
         font-size: 0.65rem;
         font-weight: 600;
@@ -487,535 +482,424 @@
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: rgba(252, 250, 245, 0.3);
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.625rem;
       }
-
       .breakdown-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0.5rem 0;
+        padding: 0.55rem 0;
         border-top: 1px solid rgba(252, 250, 245, 0.06);
       }
       .breakdown-row:first-of-type { border-top: none; }
       .breakdown-row__label {
-        font-size: 0.775rem;
+        font-size: 0.8rem;
         font-family: 'Syne', sans-serif;
         color: rgba(252, 250, 245, 0.65);
         display: flex;
         align-items: center;
-        gap: 0.375rem;
+        gap: 0.5rem;
       }
       .breakdown-row__dot {
-        width: 6px;
-        height: 6px;
+        width: 6px; height: 6px;
         border-radius: 50%;
         flex-shrink: 0;
       }
       .breakdown-row__value {
-        font-size: 0.8rem;
+        font-size: 0.825rem;
         font-family: 'Hubot Sans', sans-serif;
         font-weight: 600;
         color: rgba(65, 242, 124, 0.8);
-        letter-spacing: -0.01em;
         font-variant-numeric: tabular-nums;
+      }
+      .breakdown-row--total {
+        border-top: 1px solid rgba(252, 250, 245, 0.12) !important;
+        margin-top: 0.25rem;
+        padding-top: 0.75rem;
       }
       .breakdown-row--total .breakdown-row__label {
         font-weight: 600;
         color: var(--access-white);
-        font-size: 0.825rem;
+        font-size: 0.85rem;
       }
       .breakdown-row--total .breakdown-row__value {
         color: var(--beacon-green);
-        font-size: 0.9rem;
+        font-size: 0.925rem;
       }
 
-      .payback-block {
-        margin-top: 1rem;
-        background: rgba(88, 81, 219, 0.15);
-        border: 1px solid rgba(88, 81, 219, 0.25);
-        border-radius: var(--radius);
-        padding: 0.875rem 1rem;
-        display: none;
-      }
-      .payback-block.visible { display: block; }
-      .payback-block__label {
-        font-size: 0.7rem;
-        font-weight: 600;
-        font-family: 'Syne', sans-serif;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: rgba(252, 250, 245, 0.4);
-        margin-bottom: 0.25rem;
-      }
-      .payback-block__value {
-        font-family: 'Hubot Sans', sans-serif;
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--access-white);
-        margin-bottom: 0.125rem;
-      }
-      .payback-block__sub {
-        font-size: 0.7rem;
-        color: rgba(252, 250, 245, 0.45);
-        font-family: 'Syne', sans-serif;
-      }
-
-      .hours-tile {
+      /* Hours saved */
+      .hours-row {
+        margin-top: 1.25rem;
         background: rgba(252, 250, 245, 0.04);
         border: 1px solid rgba(252, 250, 245, 0.07);
         border-radius: var(--radius);
-        padding: 0.875rem 1rem;
-        margin-top: 0.75rem;
+        padding: 1rem 1.125rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
       }
-      .hours-tile__left { }
-      .hours-tile__value {
+      .hours-row__value {
         font-family: 'Hubot Sans', sans-serif;
-        font-size: 1.375rem;
+        font-size: 1.5rem;
         font-weight: 700;
         color: var(--access-white);
         letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
       }
-      .hours-tile__label {
-        font-size: 0.7rem;
-        color: rgba(252, 250, 245, 0.45);
+      .hours-row__label {
+        font-size: 0.72rem;
+        color: rgba(252, 250, 245, 0.4);
         font-family: 'Syne', sans-serif;
-        margin-top: 0.1rem;
+        margin-top: 0.15rem;
       }
-      .hours-tile__icon {
-        font-size: 1.5rem;
-        opacity: 0.25;
-      }
+      .hours-row__icon { font-size: 1.5rem; opacity: 0.2; }
 
+      /* Disclaimer */
       .disclaimer {
         margin-top: 1.25rem;
         padding: 0.75rem 1rem;
         background: rgba(252, 250, 245, 0.03);
-        border: 1px solid rgba(252, 250, 245, 0.07);
+        border: 1px solid rgba(252, 250, 245, 0.06);
         border-radius: var(--radius);
         font-size: 0.68rem;
-        color: rgba(252, 250, 245, 0.35);
+        color: rgba(252, 250, 245, 0.3);
         font-family: 'Syne', sans-serif;
         line-height: 1.5;
       }
 
-      /* ── Print button ───────────────────────────────────────── */
-      .btn-print {
-        width: 100%;
-        margin-top: 1rem;
-        padding: 0.75rem 1.5rem;
-        background: transparent;
-        border: 1px solid rgba(252, 250, 245, 0.15);
-        border-radius: var(--radius-btn);
-        color: rgba(252, 250, 245, 0.6);
-        font-size: 0.8rem;
-        font-weight: 600;
-        font-family: 'Syne', sans-serif;
-        cursor: pointer;
-        transition: border-color 0.15s, color 0.15s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-      }
-      .btn-print:hover {
-        border-color: rgba(252, 250, 245, 0.35);
-        color: var(--access-white);
-      }
-
-      /* ── CTA section ────────────────────────────────────────── */
-      .cta-section {
-        background: var(--nightwatch);
-        padding: 3rem 0;
+      /* Recalculate link */
+      .recalc-row {
+        margin-top: 1.25rem;
         text-align: center;
-        border-top: 1px solid rgba(252, 250, 245, 0.06);
       }
-      .cta-section__title {
-        font-family: 'Hubot Sans', sans-serif;
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--access-white);
-        margin-bottom: 0.625rem;
-        letter-spacing: -0.01em;
-      }
-      .cta-section__body {
-        font-size: 0.9rem;
-        color: rgba(252, 250, 245, 0.55);
-        font-family: 'Syne', sans-serif;
-        margin-bottom: 1.5rem;
-        max-width: 480px;
-        margin-left: auto;
-        margin-right: auto;
-        line-height: 1.6;
-      }
-      .btn-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: var(--beacon-green);
-        color: var(--nightwatch);
-        font-family: 'Syne', sans-serif;
-        font-size: 0.875rem;
-        font-weight: 700;
-        padding: 0.875rem 2rem;
-        border-radius: var(--radius-btn);
-        text-decoration: none;
+      .btn-recalc {
+        background: none;
         border: none;
-        cursor: pointer;
-        transition: background 0.15s;
-      }
-      .btn-cta:hover { background: rgba(65, 242, 124, 0.85); }
-
-      /* ── Footer ─────────────────────────────────────────────── */
-      .site-footer {
-        background: rgba(35, 26, 64, 0.97);
-        border-top: 1px solid rgba(252, 250, 245, 0.06);
-        padding: 1.25rem 0;
-        text-align: center;
-      }
-      .site-footer__text {
-        font-size: 0.72rem;
-        color: rgba(252, 250, 245, 0.25);
         font-family: 'Syne', sans-serif;
+        font-size: 0.8rem;
+        color: rgba(252, 250, 245, 0.4);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        transition: color 0.15s;
       }
+      .btn-recalc:hover { color: rgba(252, 250, 245, 0.7); }
 
       /* ── Print styles ───────────────────────────────────────── */
       @media print {
-        .site-header, .hero, .cta-section, .site-footer, .btn-print { display: none; }
-        .calc-layout { padding: 1rem 0; }
-        .calc-grid { grid-template-columns: 1fr; gap: 1rem; }
-        .results-panel { position: static; }
-        body { background: white; }
+        body { background: white; padding: 0; }
+        .page-intro { margin-bottom: 1rem; }
+        .page-intro__title { color: #231A40; font-size: 1.5rem; }
+        .input-card, .submit-row { display: none !important; }
+        #results-section { display: block !important; }
+        .results-card { background: white; border: 1px solid #E5E7EB; }
+        .results-header { border-bottom-color: #E5E7EB; }
+        .results-header__eyebrow { color: #6B7280; }
+        .results-header__title { color: #231A40; }
+        .btn-pdf, .btn-recalc, .recalc-row { display: none !important; }
+        .primary-metric__value { color: #5851DB; font-size: 2.25rem; }
+        .primary-metric__sub { color: #6B7280; }
+        .metric-tile { background: #F9FAFB; border-color: #E5E7EB; }
+        .metric-tile__value { color: #231A40; }
+        .metric-tile__label { color: #6B7280; }
+        .breakdown-row__label { color: #374151; }
+        .breakdown-row__value { color: #5851DB; }
+        .breakdown-row--total .breakdown-row__label { color: #231A40; }
+        .breakdown-row--total .breakdown-row__value { color: #231A40; }
+        .hours-row { background: #F9FAFB; border-color: #E5E7EB; }
+        .hours-row__value { color: #231A40; }
+        .hours-row__label { color: #6B7280; }
+        .disclaimer { color: #9CA3AF; border-color: #E5E7EB; }
+        .results-divider { border-color: #E5E7EB; }
+        .breakdown-row { border-top-color: #F3F4F6; }
+        .results-header__left .results-header__title::after {
+          content: ' — Netwrix Identity Manager';
+        }
       }
     </style>
   </head>
   <body>
+    <div class="container">
 
-    <!-- Header -->
-    <header class="site-header">
-      <div class="container">
-        <a class="site-header__logo" href="https://www.netwrix.com" target="_blank" rel="noopener">
-          <svg class="site-header__logo-svg" viewBox="0 0 48 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#41F27C" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"/>
-          </svg>
-          <span class="site-header__brand">Netwrix</span>
-        </a>
-        <span class="site-header__badge">ROI Calculator</span>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <p class="hero__eyebrow">Netwrix Identity Manager</p>
-        <h1 class="hero__title">
-          Quantify your<br />
-          <span>identity security ROI</span>
-        </h1>
-        <p class="hero__subtitle">
-          Enter your organization's details to estimate operational savings,
+      <!-- Page intro -->
+      <div class="page-intro">
+        <p class="page-intro__eyebrow">Netwrix Identity Manager</p>
+        <h1 class="page-intro__title">ROI Calculator</h1>
+        <p class="page-intro__subtitle">
+          Enter your organization's details below to estimate the annual savings,
           compliance benefits, and risk reduction from deploying Netwrix Identity Manager.
         </p>
       </div>
-    </section>
 
-    <!-- Calculator -->
-    <main class="calc-layout">
-      <div class="container">
-        <div class="calc-grid">
-
-          <!-- Input column -->
-          <div class="inputs-column">
-
-            <!-- 1. Organization Profile -->
-            <div class="input-card">
-              <div class="input-card__header">
-                <div class="input-card__step">1</div>
-                <div>
-                  <div class="input-card__title">Organization Profile</div>
-                  <div class="input-card__subtitle">Your workforce and IT team composition</div>
-                </div>
-              </div>
-              <div class="input-card__body">
-                <div class="field-grid">
-                  <div class="field">
-                    <label class="field__label" for="employees">
-                      Employees
-                      <span class="field__hint" data-tip="Total full-time employees. Used for helpdesk ticket volume and certification calculations.">?</span>
-                    </label>
-                    <input type="number" id="employees" min="0" value="1000" />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="contractors">
-                      Contractors / Vendors
-                      <span class="field__hint" data-tip="External users managed in your identity system. Included in helpdesk and orphaned account calculations.">?</span>
-                    </label>
-                    <input type="number" id="contractors" min="0" value="100" />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="nhis">
-                      Non-Human Identities (NHIs)
-                      <span class="field__hint" data-tip="Service accounts, API credentials, and application identities. Included in orphaned account risk calculations.">?</span>
-                    </label>
-                    <input type="number" id="nhis" min="0" value="50" />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="it-staff">
-                      IT Staff (Identity-focused)
-                      <span class="field__hint" data-tip="Headcount focused on identity administration, provisioning, and access governance.">?</span>
-                    </label>
-                    <input type="number" id="it-staff" min="0" value="10" />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="biz-rate">
-                      Business User Hourly Rate
-                      <span class="field__hint" data-tip="Fully-loaded hourly cost for business / end users. Used for productivity and certification calculations.">?</span>
-                    </label>
-                    <div class="field__input-wrap">
-                      <span class="field__prefix">$</span>
-                      <input type="number" id="biz-rate" min="0" value="35" class="has-prefix" />
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="it-rate">
-                      IT Admin Hourly Rate
-                      <span class="field__hint" data-tip="Fully-loaded hourly cost for IT admins. Used for JML provisioning and audit calculations.">?</span>
-                    </label>
-                    <div class="field__input-wrap">
-                      <span class="field__prefix">$</span>
-                      <input type="number" id="it-rate" min="0" value="75" class="has-prefix" />
-                    </div>
-                  </div>
-                </div>
+      <!-- Step 1: Organization Profile -->
+      <div class="input-card">
+        <div class="input-card__header">
+          <div class="input-card__step">1</div>
+          <div>
+            <div class="input-card__title">Organization Profile</div>
+            <div class="input-card__subtitle">Your workforce and IT team composition</div>
+          </div>
+        </div>
+        <div class="input-card__body">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field__label" for="employees">
+                Employees
+                <span class="field__hint" data-tip="Total full-time employees. Used for helpdesk ticket volume and access certification calculations.">?</span>
+              </label>
+              <input type="number" id="employees" min="0" value="1000" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="contractors">
+                Contractors / Vendors
+                <span class="field__hint" data-tip="External users managed in your identity system. Included in helpdesk and orphaned account calculations.">?</span>
+              </label>
+              <input type="number" id="contractors" min="0" value="100" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="nhis">
+                Non-Human Identities (NHIs)
+                <span class="field__hint" data-tip="Service accounts, API credentials, and application identities. Included in orphaned account risk calculations.">?</span>
+              </label>
+              <input type="number" id="nhis" min="0" value="50" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="it-staff">
+                IT Staff (Identity-focused)
+                <span class="field__hint" data-tip="Headcount focused on identity administration, provisioning, and access governance.">?</span>
+              </label>
+              <input type="number" id="it-staff" min="0" value="10" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="biz-rate">
+                Business User Hourly Rate
+                <span class="field__hint" data-tip="Fully-loaded hourly cost for business users. Used for productivity and certification savings.">?</span>
+              </label>
+              <div class="field__input-wrap">
+                <span class="field__prefix">$</span>
+                <input type="number" id="biz-rate" min="0" value="35" class="has-prefix" />
               </div>
             </div>
-
-            <!-- 2. Annual Identity Activity -->
-            <div class="input-card">
-              <div class="input-card__header">
-                <div class="input-card__step">2</div>
-                <div>
-                  <div class="input-card__title">Annual Identity Activity</div>
-                  <div class="input-card__subtitle">Joiner, Mover, Leaver volumes per year</div>
-                </div>
-              </div>
-              <div class="input-card__body">
-                <div class="field-grid field-grid--3">
-                  <div class="field">
-                    <label class="field__label" for="joiners">
-                      New Hires / Joiners
-                      <span class="field__hint" data-tip="Employees requiring full account provisioning annually.">?</span>
-                    </label>
-                    <input type="number" id="joiners" min="0" value="200" />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="movers">
-                      Role Changes / Movers
-                      <span class="field__hint" data-tip="Internal role transitions requiring access changes.">?</span>
-                    </label>
-                    <input type="number" id="movers" min="0" value="300" />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="leavers">
-                      Terminations / Leavers
-                      <span class="field__hint" data-tip="Employees leaving the organization who require deprovisioning.">?</span>
-                    </label>
-                    <input type="number" id="leavers" min="0" value="150" />
-                  </div>
-                  <div class="field field--full">
-                    <label class="field__label" for="new-apps">
-                      New Applications per Year
-                      <span class="field__hint" data-tip="New SaaS or on-premise systems requiring provisioning configuration.">?</span>
-                    </label>
-                    <input type="number" id="new-apps" min="0" value="10" style="max-width: 220px;" />
-                  </div>
-                </div>
+            <div class="field">
+              <label class="field__label" for="it-rate">
+                IT Admin Hourly Rate
+                <span class="field__hint" data-tip="Fully-loaded hourly cost for IT admins. Used for JML provisioning and audit savings.">?</span>
+              </label>
+              <div class="field__input-wrap">
+                <span class="field__prefix">$</span>
+                <input type="number" id="it-rate" min="0" value="75" class="has-prefix" />
               </div>
             </div>
-
-            <!-- 3. Risk Scenario -->
-            <div class="input-card">
-              <div class="input-card__header">
-                <div class="input-card__step">3</div>
-                <div>
-                  <div class="input-card__title">Risk Scenario</div>
-                  <div class="input-card__subtitle">Select your identity governance maturity level</div>
-                </div>
-              </div>
-              <div class="input-card__body">
-                <div class="risk-toggles">
-                  <button class="risk-toggle" data-risk="conservative" type="button">
-                    <span class="risk-toggle__badge">Selected</span>
-                    <div class="risk-toggle__name">Conservative</div>
-                    <div class="risk-toggle__stat">~1% orphaned accounts · 45% termination delay reduction</div>
-                  </button>
-                  <button class="risk-toggle active" data-risk="expected" type="button">
-                    <span class="risk-toggle__badge">Selected</span>
-                    <div class="risk-toggle__name">Expected</div>
-                    <div class="risk-toggle__stat">~2.5% orphaned accounts · 65% termination delay reduction</div>
-                  </button>
-                  <button class="risk-toggle" data-risk="aggressive" type="button">
-                    <span class="risk-toggle__badge">Selected</span>
-                    <div class="risk-toggle__name">Aggressive</div>
-                    <div class="risk-toggle__stat">~5% orphaned accounts · 80% termination delay reduction</div>
-                  </button>
-                </div>
-                <div class="risk-note">
-                  <span class="risk-note__icon">ℹ</span>
-                  <span>This scenario affects orphaned account rates and termination delay risk only. Operational and compliance savings are unchanged. Poor access governance is a leading amplifier of breach impact costs.</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. Solution Cost (optional) -->
-            <div class="input-card">
-              <div class="input-card__header">
-                <div class="input-card__step">4</div>
-                <div>
-                  <div class="input-card__title">Solution Cost <span style="font-size:0.7rem;font-weight:400;color:var(--gray-400);margin-left:0.25rem;">Optional</span></div>
-                  <div class="input-card__subtitle">Enter your investment to calculate payback period</div>
-                </div>
-              </div>
-              <div class="input-card__body">
-                <div class="field" style="max-width:280px;">
-                  <label class="field__label" for="solution-cost">Annual Netwrix IM Investment</label>
-                  <div class="field__input-wrap">
-                    <span class="field__prefix">$</span>
-                    <input type="number" id="solution-cost" min="0" value="" placeholder="e.g. 50000" class="has-prefix optional-field" />
-                  </div>
-                  <p class="field__help">Leave blank to exclude payback calculation.</p>
-                </div>
-              </div>
-            </div>
-
-          </div><!-- /inputs-column -->
-
-          <!-- Results panel -->
-          <div class="results-panel">
-            <div class="results-card">
-              <div class="results-header">
-                <div class="results-header__eyebrow">Your Estimated ROI</div>
-                <div class="results-header__title">Annual Benefit Summary</div>
-              </div>
-              <div class="results-body">
-
-                <!-- Primary metric -->
-                <div class="primary-metric">
-                  <div class="primary-metric__label">Total Annual Benefit</div>
-                  <div class="primary-metric__value" id="r-total-annual">$0</div>
-                  <div class="primary-metric__sub">Based on your inputs and selected risk scenario</div>
-                </div>
-
-                <!-- Secondary metrics -->
-                <div class="metric-grid">
-                  <div class="metric-tile">
-                    <div class="metric-tile__value green" id="r-monthly">$0</div>
-                    <div class="metric-tile__label">Monthly Benefit</div>
-                  </div>
-                  <div class="metric-tile">
-                    <div class="metric-tile__value" id="r-3year">$0</div>
-                    <div class="metric-tile__label">3-Year Value</div>
-                  </div>
-                </div>
-
-                <hr class="results-divider" />
-
-                <!-- Breakdown -->
-                <div class="breakdown-title">Annual Benefits Breakdown</div>
-
-                <div class="breakdown-row">
-                  <div class="breakdown-row__label">
-                    <span class="breakdown-row__dot" style="background:var(--vigilant-blue);"></span>
-                    Operational Savings
-                  </div>
-                  <div class="breakdown-row__value" id="r-operational">$0</div>
-                </div>
-                <div class="breakdown-row">
-                  <div class="breakdown-row__label">
-                    <span class="breakdown-row__dot" style="background:var(--signal-yellow);"></span>
-                    Compliance Savings
-                  </div>
-                  <div class="breakdown-row__value" id="r-compliance">$0</div>
-                </div>
-                <div class="breakdown-row">
-                  <div class="breakdown-row__label">
-                    <span class="breakdown-row__dot" style="background:var(--beacon-green);"></span>
-                    Risk Reduction
-                  </div>
-                  <div class="breakdown-row__value" id="r-risk">$0</div>
-                </div>
-                <div class="breakdown-row breakdown-row--total">
-                  <div class="breakdown-row__label">Total Annual Benefit</div>
-                  <div class="breakdown-row__value" id="r-total-breakdown">$0</div>
-                </div>
-
-                <!-- Hours saved -->
-                <div class="hours-tile">
-                  <div class="hours-tile__left">
-                    <div class="hours-tile__value" id="r-hours">0</div>
-                    <div class="hours-tile__label">Staff hours saved per year</div>
-                  </div>
-                  <div class="hours-tile__icon">⏱</div>
-                </div>
-
-                <!-- Payback -->
-                <div class="payback-block" id="payback-block">
-                  <div class="payback-block__label">Estimated Payback Period</div>
-                  <div class="payback-block__value" id="r-payback">— months</div>
-                  <div class="payback-block__sub">Based on annual solution cost entered</div>
-                </div>
-
-                <div class="disclaimer">
-                  Results are directional estimates based on industry benchmarks and your inputs.
-                  Actual savings will vary. Consult a Netwrix advisor for a tailored assessment.
-                </div>
-
-                <button class="btn-print" onclick="window.print()">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                    <rect x="6" y="14" width="12" height="8"></rect>
-                  </svg>
-                  Print / Export PDF
-                </button>
-
-              </div>
-            </div>
-          </div><!-- /results-panel -->
-
+          </div>
         </div>
       </div>
-    </main>
 
-    <!-- CTA -->
-    <section class="cta-section">
-      <div class="container">
-        <h2 class="cta-section__title">Ready for a tailored assessment?</h2>
-        <p class="cta-section__body">
-          Talk to a Netwrix advisor to get a customized ROI analysis built around your specific environment and compliance requirements.
-        </p>
-        <a class="btn-cta" href="https://www.netwrix.com/netwrix-identity-manager.html" target="_blank" rel="noopener">
-          Request a Demo
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <!-- Step 2: Annual Identity Activity -->
+      <div class="input-card">
+        <div class="input-card__header">
+          <div class="input-card__step">2</div>
+          <div>
+            <div class="input-card__title">Annual Identity Activity</div>
+            <div class="input-card__subtitle">Joiner, Mover, Leaver volumes per year</div>
+          </div>
+        </div>
+        <div class="input-card__body">
+          <div class="field-grid field-grid--3">
+            <div class="field">
+              <label class="field__label" for="joiners">
+                New Hires / Joiners
+                <span class="field__hint" data-tip="Employees requiring full account provisioning annually.">?</span>
+              </label>
+              <input type="number" id="joiners" min="0" value="200" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="movers">
+                Role Changes / Movers
+                <span class="field__hint" data-tip="Internal role transitions requiring access changes.">?</span>
+              </label>
+              <input type="number" id="movers" min="0" value="300" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="leavers">
+                Terminations / Leavers
+                <span class="field__hint" data-tip="Employees leaving the organization who require deprovisioning.">?</span>
+              </label>
+              <input type="number" id="leavers" min="0" value="150" />
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="new-apps">
+                New Applications per Year
+                <span class="field__hint" data-tip="New SaaS or on-premise systems requiring provisioning configuration.">?</span>
+              </label>
+              <input type="number" id="new-apps" min="0" value="10" style="max-width:200px;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Risk Scenario -->
+      <div class="input-card">
+        <div class="input-card__header">
+          <div class="input-card__step">3</div>
+          <div>
+            <div class="input-card__title">Risk Scenario</div>
+            <div class="input-card__subtitle">Select your identity governance maturity level</div>
+          </div>
+        </div>
+        <div class="input-card__body">
+          <div class="risk-toggles">
+            <button class="risk-toggle" data-risk="conservative" type="button">
+              <span class="risk-toggle__badge">Selected</span>
+              <div class="risk-toggle__name">Conservative</div>
+              <div class="risk-toggle__stat">~1% orphaned accounts · 45% termination delay reduction</div>
+            </button>
+            <button class="risk-toggle active" data-risk="expected" type="button">
+              <span class="risk-toggle__badge">Selected</span>
+              <div class="risk-toggle__name">Expected</div>
+              <div class="risk-toggle__stat">~2.5% orphaned accounts · 65% termination delay reduction</div>
+            </button>
+            <button class="risk-toggle" data-risk="aggressive" type="button">
+              <span class="risk-toggle__badge">Selected</span>
+              <div class="risk-toggle__name">Aggressive</div>
+              <div class="risk-toggle__stat">~5% orphaned accounts · 80% termination delay reduction</div>
+            </button>
+          </div>
+          <div class="risk-note">
+            <span class="risk-note__icon">ℹ</span>
+            <span>This scenario affects orphaned account rates and termination delay risk only. Operational and compliance savings are unchanged. Poor access governance is a leading amplifier of breach impact costs.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Solution Cost -->
+      <div class="input-card">
+        <div class="input-card__header">
+          <div class="input-card__step">4</div>
+          <div>
+            <div class="input-card__title">
+              Solution Cost
+              <span style="font-size:0.68rem;font-weight:400;color:var(--gray-400);margin-left:0.25rem;">Optional</span>
+            </div>
+            <div class="input-card__subtitle">Enter your investment to calculate payback period</div>
+          </div>
+        </div>
+        <div class="input-card__body">
+          <div class="field" style="max-width:280px;">
+            <label class="field__label" for="solution-cost">Annual Netwrix IM Investment</label>
+            <div class="field__input-wrap">
+              <span class="field__prefix">$</span>
+              <input type="number" id="solution-cost" min="0" placeholder="e.g. 50000" class="has-prefix optional-field" />
+            </div>
+            <p class="field__help">Leave blank to exclude payback period from results.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-row">
+        <button class="btn-submit" id="btn-calculate" type="button">
+          Calculate My ROI
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
-        </a>
+        </button>
       </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container">
-        <p class="site-footer__text">
-          &copy; {new Date().getFullYear()} Netwrix Corporation. All rights reserved.
-          Results are estimates based on industry benchmarks and are not guaranteed.
-        </p>
+      <!-- Results (hidden until submitted) -->
+      <div id="results-section">
+        <div class="results-card">
+          <div class="results-header">
+            <div class="results-header__left">
+              <div class="results-header__eyebrow">Your Estimated ROI</div>
+              <div class="results-header__title">Annual Benefit Summary</div>
+            </div>
+            <button class="btn-pdf" onclick="window.print()" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Save as PDF
+            </button>
+          </div>
+
+          <div class="results-body">
+            <!-- Primary -->
+            <div class="primary-metric">
+              <div class="primary-metric__label">Total Annual Benefit</div>
+              <div class="primary-metric__value" id="r-total-annual">$0</div>
+              <div class="primary-metric__sub">Based on your inputs and selected risk scenario</div>
+            </div>
+
+            <!-- Secondary tiles -->
+            <div class="metric-grid">
+              <div class="metric-tile">
+                <div class="metric-tile__value" id="r-monthly">$0</div>
+                <div class="metric-tile__label">Monthly Benefit</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile__value" id="r-3year">$0</div>
+                <div class="metric-tile__label">3-Year Value</div>
+              </div>
+              <div class="metric-tile metric-tile--payback" id="payback-tile">
+                <div class="metric-tile__value" id="r-payback">—</div>
+                <div class="metric-tile__label">Payback Period</div>
+              </div>
+            </div>
+
+            <hr class="results-divider" />
+
+            <!-- Breakdown -->
+            <div class="breakdown-title">Annual Benefits Breakdown</div>
+            <div class="breakdown-row">
+              <div class="breakdown-row__label">
+                <span class="breakdown-row__dot" style="background:var(--vigilant-blue);"></span>
+                Operational Savings
+              </div>
+              <div class="breakdown-row__value" id="r-operational">$0</div>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-row__label">
+                <span class="breakdown-row__dot" style="background:var(--signal-yellow);"></span>
+                Compliance Savings
+              </div>
+              <div class="breakdown-row__value" id="r-compliance">$0</div>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-row__label">
+                <span class="breakdown-row__dot" style="background:var(--beacon-green);"></span>
+                Risk Reduction
+              </div>
+              <div class="breakdown-row__value" id="r-risk">$0</div>
+            </div>
+            <div class="breakdown-row breakdown-row--total">
+              <div class="breakdown-row__label">Total Annual Benefit</div>
+              <div class="breakdown-row__value" id="r-total-breakdown">$0</div>
+            </div>
+
+            <!-- Hours saved -->
+            <div class="hours-row">
+              <div>
+                <div class="hours-row__value" id="r-hours">0</div>
+                <div class="hours-row__label">Staff hours saved per year</div>
+              </div>
+              <div class="hours-row__icon">⏱</div>
+            </div>
+
+            <div class="disclaimer">
+              Results are directional estimates based on industry benchmarks and your inputs.
+              Actual savings will vary. Consult a Netwrix advisor for a tailored assessment.
+            </div>
+
+            <div class="recalc-row">
+              <button class="btn-recalc" id="btn-recalc" type="button">← Adjust inputs and recalculate</button>
+            </div>
+          </div>
+        </div>
       </div>
-    </footer>
+
+    </div><!-- /container -->
 
     <script>
       // ── Constants ──────────────────────────────────────────────
@@ -1023,26 +907,26 @@
       const HELPDESK_TICKET_COST = 20;
       const HELPDESK_REDUCTION = 0.30;
 
-      const JOIN_TIME_MIN = 45;
-      const MOVE_TIME_MIN = 30;
+      const JOIN_TIME_MIN  = 45;
+      const MOVE_TIME_MIN  = 30;
       const LEAVE_TIME_MIN = 30;
-      const JML_REDUCTION = 0.60;
+      const JML_REDUCTION  = 0.60;
 
       const BIZ_HOURS_PER_JML_EVENT = 0.5;
 
       const PCT_USERS_IN_CERTS = 0.80;
       const ROLES_PER_EMPLOYEE = 5;
-      const CERT_TIME_MIN = 15;
-      const CERT_CAMPAIGNS = 2;
-      const CERT_REDUCTION = 0.50;
+      const CERT_TIME_MIN      = 15;
+      const CERT_CAMPAIGNS     = 2;
+      const CERT_REDUCTION     = 0.50;
 
-      const AUDIT_CYCLES = 2;
+      const AUDIT_CYCLES          = 2;
       const AUDIT_HOURS_PER_CYCLE = 40;
-      const AUDIT_REDUCTION = 0.40;
+      const AUDIT_REDUCTION       = 0.40;
 
-      const ORPHAN_MITIGATION_RATE = 0.40;
-      const COST_PER_ORPHAN = 150;
-      const COST_PER_DELAYED_DEPROV = 200;
+      const ORPHAN_MITIGATION_RATE   = 0.40;
+      const COST_PER_ORPHAN          = 150;
+      const COST_PER_DELAYED_DEPROV  = 200;
 
       const RISK_PARAMS = {
         conservative: { orphanPct: 0.01,  termDelayReduction: 0.45 },
@@ -1053,29 +937,27 @@
       // ── State ──────────────────────────────────────────────────
       let selectedRisk = 'expected';
 
-      // ── DOM helpers ────────────────────────────────────────────
-      const $ = (id) => document.getElementById(id);
+      // ── Helpers ────────────────────────────────────────────────
+      const $  = (id) => document.getElementById(id);
       const num = (id) => Math.max(0, parseFloat($(id).value) || 0);
-      const fmt = (n) => '$' + Math.round(n).toLocaleString();
-      const fmtHours = (n) => Math.round(n).toLocaleString();
+      const fmt = (n)  => '$' + Math.round(n).toLocaleString();
 
-      // ── Calculation ────────────────────────────────────────────
+      // ── Calculate & render ────────────────────────────────────
       function calculate() {
-        const employees   = num('employees');
-        const contractors = num('contractors');
-        const nhis        = num('nhis');
-        const itStaff     = num('it-staff');
-        const bizRate     = num('biz-rate');
-        const itRate      = num('it-rate');
-        const joiners     = num('joiners');
-        const movers      = num('movers');
-        const leavers     = num('leavers');
+        const employees    = num('employees');
+        const contractors  = num('contractors');
+        const nhis         = num('nhis');
+        const itStaff      = num('it-staff');
+        const bizRate      = num('biz-rate');
+        const itRate       = num('it-rate');
+        const joiners      = num('joiners');
+        const movers       = num('movers');
+        const leavers      = num('leavers');
         const solutionCost = parseFloat($('solution-cost').value) || 0;
+        const rp           = RISK_PARAMS[selectedRisk];
+        const totalUsers   = employees + contractors + nhis;
 
-        const rp = RISK_PARAMS[selectedRisk];
-        const totalUsers = employees + contractors + nhis;
-
-        // -- Operational Savings --
+        // Operational
         const helpdeskTickets = (employees + contractors) * (HELPDESK_TICKETS_PER_100_PER_MONTH / 100) * 12;
         const helpdeskSavings = helpdeskTickets * HELPDESK_REDUCTION * HELPDESK_TICKET_COST;
 
@@ -1083,41 +965,28 @@
           (joiners * (JOIN_TIME_MIN / 60) +
            movers  * (MOVE_TIME_MIN / 60) +
            leavers * (LEAVE_TIME_MIN / 60)) * JML_REDUCTION;
-        const jmlSavingsIT = jmlHoursIT * itRate;
 
-        const jmlEventsBiz = joiners + movers + leavers;
-        const jmlHoursBiz = jmlEventsBiz * BIZ_HOURS_PER_JML_EVENT * JML_REDUCTION;
-        const jmlSavingsBiz = jmlHoursBiz * bizRate;
+        const jmlHoursBiz = (joiners + movers + leavers) * BIZ_HOURS_PER_JML_EVENT * JML_REDUCTION;
+        const operational = helpdeskSavings + (jmlHoursIT * itRate) + (jmlHoursBiz * bizRate);
 
-        const operational = helpdeskSavings + jmlSavingsIT + jmlSavingsBiz;
+        // Compliance
+        const certHours   = employees * PCT_USERS_IN_CERTS * ROLES_PER_EMPLOYEE
+                            * (CERT_TIME_MIN / 60) * CERT_CAMPAIGNS * CERT_REDUCTION;
+        const auditHours  = itStaff * AUDIT_HOURS_PER_CYCLE * AUDIT_CYCLES * AUDIT_REDUCTION;
+        const compliance  = (certHours * bizRate) + (auditHours * itRate);
 
-        // -- Compliance Savings --
-        const certHours = employees * PCT_USERS_IN_CERTS * ROLES_PER_EMPLOYEE
-          * (CERT_TIME_MIN / 60) * CERT_CAMPAIGNS * CERT_REDUCTION;
-        const certSavings = certHours * bizRate;
-
-        const auditHours = itStaff * AUDIT_HOURS_PER_CYCLE * AUDIT_CYCLES * AUDIT_REDUCTION;
-        const auditSavings = auditHours * itRate;
-
-        const compliance = certSavings + auditSavings;
-
-        // -- Risk Reduction --
-        const orphanedAccounts = totalUsers * rp.orphanPct;
-        const orphanSavings = orphanedAccounts * ORPHAN_MITIGATION_RATE * COST_PER_ORPHAN;
-
+        // Risk
+        const orphanSavings    = totalUsers * rp.orphanPct * ORPHAN_MITIGATION_RATE * COST_PER_ORPHAN;
         const termDelaySavings = leavers * rp.termDelayReduction * COST_PER_DELAYED_DEPROV;
+        const riskReduction    = orphanSavings + termDelaySavings;
 
-        const riskReduction = orphanSavings + termDelaySavings;
-
-        // -- Totals --
+        // Totals
         const totalAnnual = operational + compliance + riskReduction;
-        const monthly = totalAnnual / 12;
-        const threeYear = totalAnnual * 3;
+        const monthly     = totalAnnual / 12;
+        const threeYear   = totalAnnual * 3;
+        const totalHours  = Math.round(jmlHoursIT + jmlHoursBiz + certHours + auditHours);
 
-        // Hours saved summary
-        const totalHours = Math.round(jmlHoursIT + jmlHoursBiz + certHours + auditHours);
-
-        // -- Update DOM --
+        // Write values
         $('r-total-annual').textContent    = fmt(totalAnnual);
         $('r-monthly').textContent         = fmt(monthly);
         $('r-3year').textContent           = fmt(threeYear);
@@ -1125,40 +994,40 @@
         $('r-compliance').textContent      = fmt(compliance);
         $('r-risk').textContent            = fmt(riskReduction);
         $('r-total-breakdown').textContent = fmt(totalAnnual);
-        $('r-hours').textContent           = fmtHours(totalHours);
+        $('r-hours').textContent           = totalHours.toLocaleString();
 
-        // Payback period
-        const pb = $('payback-block');
+        // Payback
+        const paybackTile = $('payback-tile');
         if (solutionCost > 0 && monthly > 0) {
-          const paybackMonths = solutionCost / monthly;
-          $('r-payback').textContent = paybackMonths.toFixed(1) + ' months';
-          pb.classList.add('visible');
+          $('r-payback').textContent = (solutionCost / monthly).toFixed(1) + ' mo';
+          paybackTile.classList.add('visible');
         } else {
-          pb.classList.remove('visible');
+          paybackTile.classList.remove('visible');
         }
       }
 
-      // ── Event wiring ───────────────────────────────────────────
-      const inputIds = [
-        'employees', 'contractors', 'nhis', 'it-staff',
-        'biz-rate', 'it-rate', 'joiners', 'movers', 'leavers',
-        'new-apps', 'solution-cost',
-      ];
-      inputIds.forEach((id) => {
-        $(id)?.addEventListener('input', calculate);
-      });
-
+      // ── Risk toggles ───────────────────────────────────────────
       document.querySelectorAll('.risk-toggle').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.risk-toggle').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           selectedRisk = btn.dataset.risk;
-          calculate();
         });
       });
 
-      // Initial calculation
-      calculate();
+      // ── Submit ────────────────────────────────────────────────
+      $('btn-calculate').addEventListener('click', () => {
+        calculate();
+        const resultsEl = $('results-section');
+        resultsEl.classList.add('visible');
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // ── Recalculate ───────────────────────────────────────────
+      $('btn-recalc').addEventListener('click', () => {
+        $('results-section').classList.remove('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     </script>
 
   </body>
