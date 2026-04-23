@@ -7,6 +7,9 @@
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},
+	"kv_namespaces": [
+		{ "binding": "SESSION", "id": "06105f775adc4645a6c23d09692a53d7" }
+	],
 	"observability": {
 		"enabled": true
 	}
