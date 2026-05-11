@@ -46,38 +46,18 @@
         padding: 0 0 4rem;
       }
 
-      /* ── Site header ────────────────────────────────────────── */
-      .site-header {
-        width: 100%;
-        background: var(--nightwatch);
-        height: 56px;
-        display: flex;
-        align-items: center;
-      }
-      .site-header__inner {
-        max-width: 64rem;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .site-header__logo {
-        height: 24px;
-        width: auto;
-      }
-      .site-header__nav-link {
+      /* ── Page link ──────────────────────────────────────────── */
+      .page-intro__link {
+        display: inline-block;
+        margin-top: 0.75rem;
         font-family: 'Syne', sans-serif;
         font-size: 0.875rem;
-        font-weight: 400;
-        color: rgba(252, 250, 245, 0.70);
+        font-weight: 600;
+        color: var(--vigilant-blue);
         text-decoration: none;
         transition: color 150ms;
       }
-      .site-header__nav-link:hover {
-        color: rgba(252, 250, 245, 1.00);
-      }
+      .page-intro__link:hover { color: #3d37b8; }
 
       /* ── Layout ─────────────────────────────────────────────── */
       .container {
@@ -416,25 +396,26 @@
         letter-spacing: -0.01em;
       }
       .btn-pdf {
-        display: inline-flex;
+        display: none;
         align-items: center;
-        gap: 0.4rem;
-        background: transparent;
-        border: 1px solid rgba(252, 250, 245, 0.2);
+        gap: 0.5rem;
+        background: var(--vigilant-blue);
+        border: none;
         border-radius: var(--radius-btn);
-        color: rgba(252, 250, 245, 0.65);
-        font-size: 0.775rem;
-        font-weight: 600;
-        font-family: 'Syne', sans-serif;
-        padding: 0.5rem 1rem;
-        cursor: pointer;
-        transition: border-color 0.15s, color 0.15s;
-        flex-shrink: 0;
-      }
-      .btn-pdf:hover {
-        border-color: rgba(252, 250, 245, 0.45);
         color: var(--access-white);
+        font-size: 0.9rem;
+        font-weight: 700;
+        font-family: 'Syne', sans-serif;
+        padding: 0.875rem 2.25rem;
+        cursor: pointer;
+        transition: background 0.15s;
+        flex-shrink: 0;
+        margin-left: auto;
       }
+      .btn-pdf.visible {
+        display: inline-flex;
+      }
+      .btn-pdf:hover { background: rgba(88, 81, 219, 0.85); }
 
       .results-body { padding: 1.5rem 1.75rem 1.75rem; }
 
@@ -600,23 +581,6 @@
         line-height: 1.5;
       }
 
-      /* Recalculate link */
-      .recalc-row {
-        margin-top: 1.25rem;
-        text-align: center;
-      }
-      .btn-recalc {
-        background: none;
-        border: none;
-        font-family: 'Syne', sans-serif;
-        font-size: 0.8rem;
-        color: rgba(252, 250, 245, 0.4);
-        cursor: pointer;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-        transition: color 0.15s;
-      }
-      .btn-recalc:hover { color: rgba(252, 250, 245, 0.7); }
 
       /* ── Site footer ────────────────────────────────────────── */
       .site-footer {
@@ -671,17 +635,6 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
-      <div class="site-header__inner">
-        <img src="/netwrix-logo-white.svg" alt="Netwrix" class="site-header__logo" />
-        <a href="https://netwrix.com/en/products/identity-manager/"
-           class="site-header__nav-link"
-           target="_blank" rel="noopener noreferrer">
-          Learn about Netwrix Identity Manager →
-        </a>
-      </div>
-    </header>
-
     <div class="container">
 
       <!-- Page intro -->
@@ -690,6 +643,11 @@
         <p class="page-intro__subtitle">
           Estimate your annual savings from provisioning automation, compliance readiness, and access risk reduction.
         </p>
+        <a href="https://netwrix.com/en/products/identity-manager/"
+           class="page-intro__link"
+           target="_blank" rel="noopener noreferrer">
+          Learn about Netwrix Identity Manager →
+        </a>
       </div>
 
       <!-- Step 1: Organization Profile -->
@@ -865,6 +823,14 @@
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </button>
+        <button class="btn-pdf" id="btn-pdf" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Download PDF Summary
+        </button>
       </div>
 
       <!-- Results (hidden until submitted) -->
@@ -875,14 +841,6 @@
               <div class="results-header__eyebrow">Your Estimated ROI</div>
               <div class="results-header__title">Annual Benefit Summary</div>
             </div>
-            <button class="btn-pdf" onclick="window.print()" type="button">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              Download PDF Summary
-            </button>
           </div>
 
           <div class="results-body">
@@ -953,9 +911,6 @@
               Actual savings will vary. Consult a Netwrix advisor for a tailored assessment.
             </div>
 
-            <div class="recalc-row">
-              <button class="btn-recalc" id="btn-recalc" type="button">← Adjust inputs</button>
-            </div>
           </div>
         </div>
       </div>
@@ -1083,19 +1038,27 @@
         });
       });
 
-      // ── Submit ────────────────────────────────────────────────
-      $('btn-calculate').addEventListener('click', () => {
-        calculate();
+      // ── Calculate / Adjust toggle ─────────────────────────────
+      const btnCalc = $('btn-calculate');
+      const btnPdf  = $('btn-pdf');
+
+      btnCalc.addEventListener('click', () => {
         const resultsEl = $('results-section');
-        resultsEl.classList.add('visible');
-        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!resultsEl.classList.contains('visible')) {
+          calculate();
+          resultsEl.classList.add('visible');
+          document.querySelector('.submit-row').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          btnCalc.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Adjust inputs`;
+          btnPdf.classList.add('visible');
+        } else {
+          resultsEl.classList.remove('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          btnCalc.innerHTML = `Calculate My ROI <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+          btnPdf.classList.remove('visible');
+        }
       });
 
-      // ── Recalculate ───────────────────────────────────────────
-      $('btn-recalc').addEventListener('click', () => {
-        $('results-section').classList.remove('visible');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      btnPdf.addEventListener('click', () => window.print());
     </script>
 
   </body>
