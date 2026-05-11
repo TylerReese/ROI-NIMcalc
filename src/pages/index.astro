@@ -1058,7 +1058,31 @@
         }
       });
 
-      btnPdf.addEventListener('click', () => window.print());
+      btnPdf.addEventListener('click', async () => {
+        const paybackVisible = $('payback-tile').classList.contains('visible');
+        const paybackCard = paybackVisible
+          ? `<div class="metric-card"><div class="metric-value">${$('r-payback').textContent}</div><div class="metric-label">Payback Period</div></div>`
+          : '';
+
+        const res  = await fetch('/netwrix-iga-pdf.html');
+        let html   = await res.text();
+
+        html = html
+          .replace(/{{TOTAL_ANNUAL_BENEFIT}}/g, $('r-total-annual').textContent)
+          .replace('{{MONTHLY_BENEFIT}}',    $('r-monthly').textContent)
+          .replace('{{THREE_YEAR_VALUE}}',   $('r-3year').textContent)
+          .replace('{{STAFF_HOURS_SAVED}}',  $('r-hours').textContent)
+          .replace('{{OPERATIONAL_SAVINGS}}', $('r-operational').textContent)
+          .replace('{{COMPLIANCE_SAVINGS}}', $('r-compliance').textContent)
+          .replace('{{RISK_REDUCTION}}',     $('r-risk').textContent)
+          .replace('{{METRIC_GRID_CLASS}}',  paybackVisible ? 'metric-grid--3' : 'metric-grid--2')
+          .replace('{{PAYBACK_CARD}}',       paybackCard);
+
+        const win = window.open('', '_blank');
+        win.document.write(html);
+        win.document.close();
+        win.onload = () => win.print();
+      });
     </script>
 
   </body>
